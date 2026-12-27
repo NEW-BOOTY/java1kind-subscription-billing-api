@@ -1,0 +1,13 @@
+{
+  "domain_id": "subscription_billing",
+  "output_dir": "/Volumes/INTELLECTUAL-PROPERTY/*Mini-api/products/subscription_billing",
+  "source_lines": 368,
+  "content_hash": "d43632ca4f83db5b4840ff95b4247b098c74bac133ac3620789f84bc223bd253",
+  "operations": 6,
+  "entities": 3,
+  "generation_method": "DETERMINISTIC_SPEC_COMPILER",
+  "status": "GENERATED",
+  "syntax_check": "PASS",
+  "manufacturing_duration_seconds": 2.11,
+  "manufactured_at": "2026-11-25T12:14:39.390916+00:00"
+}

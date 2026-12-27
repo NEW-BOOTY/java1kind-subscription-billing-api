@@ -1,0 +1,41 @@
+{
+  "domain_id": "subscription_billing",
+  "version": "1.0.0",
+  "title": "Subscription Billing Calculation API",
+  "business_purpose": "Calculate subscription invoices with tiered pricing, proration, discounts, and idempotent usage records.",
+  "operations": [
+    "create_plan",
+    "create_subscription",
+    "calculate_invoice",
+    "void_invoice",
+    "get_invoice",
+    "list_subscriptions"
+  ],
+  "entities": [
+    "Plan",
+    "Subscription",
+    "BillingInvoice"
+  ],
+  "business_invariants": [
+    "total_amount = base_amount + usage_amount - discount_amount (never negative)",
+    "idempotency_key prevents duplicate invoice generation for same period",
+    "overage_units = max(0, units_consumed - included_units)",
+    "discount_pct is 0-100",
+    "paid and voided invoices are immutable"
+  ],
+  "acceptance_criteria": [
+    "Invoice: base=100, 0 usage, 0 discount -> total=100",
+    "Invoice: base=100, 50 included, 60 consumed, overage=0.50 -> usage=5, total=105",
+    "Invoice: base=100, 10% discount -> discount=10, total=90",
+    "Same idempotency_key twice -> DUPLICATE_INVOICE",
+    "Void issued invoice -> status=voided",
+    "Void paid invoice -> INVOICE_TERMINAL",
+    "total is never negative"
+  ],
+  "generation_method": "DETERMINISTIC_SPEC_COMPILER",
+  "compiler_version": "1.0.0",
+  "content_hash": "d43632ca4f83db5b4840ff95b4247b098c74bac133ac3620789f84bc223bd253",
+  "generated_at": "2026-11-25T12:14:37.289700+00:00",
+  "uniqueness_classification": "FUNCTIONALLY_DISTINCT",
+  "copyright": "Copyright \u00a9 Devin B. Royal. All Rights Reserved."
+}

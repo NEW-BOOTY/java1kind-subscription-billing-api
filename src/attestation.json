@@ -1,0 +1,9 @@
+{
+  "schema": "domain-intelligent-api-attestation-v2",
+  "domain_id": "subscription_billing",
+  "content_hash": "d43632ca4f83db5b4840ff95b4247b098c74bac133ac3620789f84bc223bd253",
+  "generation_method": "DETERMINISTIC_SPEC_COMPILER",
+  "uniqueness_classification": "FUNCTIONALLY_DISTINCT",
+  "generated_at": "2026-11-25T12:14:37.290570+00:00",
+  "copyright": "Copyright \u00a9 Devin B. Royal. All Rights Reserved."
+}
